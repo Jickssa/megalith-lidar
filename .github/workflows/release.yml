@@ -283,9 +283,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: ${{ inputs.mode == 'publish' && 'write' || 'read' }}
+      id-token: ${{ inputs.mode == 'publish' && 'write' || 'none' }}
+      attestations: ${{ inputs.mode == 'publish' && 'write' || 'none' }}
     env:
       RELEASE_TAG: ${{ inputs.tag || 'v3.3.0' }}
       SOURCE_REF: ${{ inputs.source_ref || github.ref_name }}
