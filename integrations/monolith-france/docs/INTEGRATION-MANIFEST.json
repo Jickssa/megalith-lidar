@@ -3,5 +3,10 @@
   "module": "monolith-france",
   "version": "2.0.0",
   "branch": "feature/monolith-international-next",
-  "note": "The France atlas has three UI steps (Map & LiDAR, Candidates List, Site Details), synchronized result/map/inspector selection, searchable candidate records and integrated field notebook. French data, sources and scientific capabilities remain independent of UK. Live IGN POI validation, live network validation and physical Android testing remain pending."
+  "note": "The France atlas has three UI steps (Map & LiDAR, Candidates List, Site Details), synchronized result/map/inspector selection, searchable candidate records and integrated field notebook. French data, sources and scientific capabilities remain independent of UK. Live IGN POI validation, live network validation and physical Android testing remain pending.",
+  "reconciled_sha": "636fd16e9deffe344ceb28e02b0e7f385cf49743",
+  "build_only_run": "52761761842",
+  "build_only_status": "success",
+  "signed_test_status": "not_run",
+  "public_release_status": "not_created"
 }

@@ -260,7 +260,7 @@ Le workflow `release.yml` a deux modes : `build-only` (défaut, candidate Releas
 
 Le runner télécharge l'APK publique amont `GlassOnTin/megalith-lidar` v3.2.0, vérifie son digest GitHub `cf6362d6c5513c08740f2b0f58ac3178f29b11f0584117a2b3bd2911d6bdd3dd`, le package `uk.megalith.lidar` / code 320 / nom 3.2.0, puis calcule l'empreinte du certificat via `apksigner`. L'APK signée 3.3.0 devra avoir la même empreinte.
 
-Limites : le workflow Release candidate n'a pas encore été déclenché ; aucune APK Release R8 non signée candidate n'a été produite/inspectée ; aucune APK signée 3.3.0, aucun tag `v3.3.0` et aucune GitHub Release n'existent dans le fork. Les secrets n'ont pas été inspectés via l'API et aucune valeur n'a été consultée. Aucun test physique Android.
+Limites : le workflow Release candidate a été déclenché en mode `build-only` et a produit une candidate non signée inspectée ; aucune APK signée 3.3.0, aucun tag `v3.3.0` et aucune GitHub Release n'existent dans le fork. Les secrets n'ont pas été listés avec succès via l'intégration disponible et aucune valeur n'a été consultée. Aucun test physique Android.
 ## Validation Android Debug — PR #3 / run 263
 
 Commit : `9f9fd09c8e2ac3d7d2e1fec04df77f3fe6a9c935`  
@@ -275,3 +275,15 @@ Artefact Debug : https://github.com/Jickssa/megalith-lidar/actions/runs/45728603
 - CRC ZIP valide ; 40/40 ressources présentes ; FR/GB routes présentes ; IA France toujours désactivée ; route de démarrage présente dans les DEX.
 
 Les runs #260, #262 et #263 sont en succès. Le run #263 valide le dernier commit de la PR #3.
+
+## Réconciliation du 30 décembre 2026
+
+- HEAD feature réconcilié : `636fd16e9deffe344ceb28e02b0e7f385cf49743`.
+- Fusion explicite de `main` dans la branche feature : effectuée.
+- `main` n'est désormais plus en retard sur la feature ; la feature reste 208 commits en avance sur `main`.
+- PR #2 : désormais déclarée fusionnable automatiquement.
+- PR #6 : ouverte pour les contrôles de sécurité du workflow Release.
+- Run build-only réel : https://github.com/Jickssa/megalith-lidar/actions/runs/52761761842
+- Résultat : succès du build R8, des contrôles R8, des ressources, de l'intégrité ZIP/APK et de `zipalign`.
+- Artefact candidate non signée : `megalith-lidar-release-candidate-v3.3.0`, taille 14 049 949 octets.
+- Aucun tag `v3.3.0`, aucune Release publique, aucun artefact signé et aucun test physique Android.
