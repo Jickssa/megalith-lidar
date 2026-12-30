@@ -104,6 +104,6 @@ Les deux runs ont réussi : [push 45536902889](https://github.com/Jickssa/megali
 
 ## Réconciliation Release du 30 décembre 2026
 
-La branche feature a été réconciliée avec `main` puis compilée en mode `build-only` sur le SHA `636fd16e9deffe344ceb28e02b0e7f385cf49743`. Le run https://github.com/Jickssa/megalith-lidar/actions/runs/52761761842 a réussi les contrôles de build R8, les ressources France/International, les routes Android, l'intégrité ZIP/APK et `zipalign`.
+La branche feature a été réconciliée avec `main` puis compilée en mode `build-only` sur le SHA `4366ef98755c1dfb5d86d6b6c5871b0ed6e2e59e`. Le run https://github.com/Jickssa/megalith-lidar/actions/runs/52763486129 a réussi les contrôles de build R8, les ressources France/International, les routes Android, l'intégrité ZIP/APK et `zipalign`.
 
 Les jobs `signed-test` et `publish-release` ont été ignorés dans ce run. La signature historique n'a pas été testée faute de vérification accessible des quatre secrets par l'intégration GitHub disponible. Aucun tag ni aucune Release n'ont été créés.

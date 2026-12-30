@@ -284,6 +284,8 @@ Les runs #260, #262 et #263 sont en succès. Le run #263 valide le dernier commi
 - PR #2 : désormais déclarée fusionnable automatiquement.
 - PR #6 : ouverte pour les contrôles de sécurité du workflow Release.
 - Run build-only réel : https://github.com/Jickssa/megalith-lidar/actions/runs/52761761842
+- Run build-only final sur le HEAD réel : https://github.com/Jickssa/megalith-lidar/actions/runs/52763486129
+- SHA final validé : `4366ef98755c1dfb5d86d6b6c5871b0ed6e2e59e`
 - Résultat : succès du build R8, des contrôles R8, des ressources, de l'intégrité ZIP/APK et de `zipalign`.
 - Artefact candidate non signée : `megalith-lidar-release-candidate-v3.3.0`, taille 14 049 949 octets.
 - Aucun tag `v3.3.0`, aucune Release publique, aucun artefact signé et aucun test physique Android.
