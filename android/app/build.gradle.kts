@@ -14,8 +14,8 @@ android {
         applicationId = "uk.megalith.lidar"
         minSdk = 26
         targetSdk = 35
-        versionCode = 320
-        versionName = "3.2.0"
+        versionCode = 321
+        versionName = "3.3.0"
     }
 
     // Omit AGP's Play-specific DependencyInfoBlock so F-Droid scanner and
@@ -97,6 +97,7 @@ val prepareWebAssets by tasks.registering(Exec::class) {
     inputs.file(File(rootRepoDir, "index.html"))
     inputs.file(File(rootRepoDir, "scripts/prepare_android_assets.py"))
     inputs.file(File(rootRepoDir, "scripts/export_osmand_plugin.py"))
+    inputs.dir(File(rootRepoDir, "integrations/monolith-france"))
     inputs.dir(file("src/main/leaflet"))
     inputs.file(File(rootRepoDir, "docs/survey_summary.json"))
     inputs.file(File(rootRepoDir, "docs/candidates.geojson"))
