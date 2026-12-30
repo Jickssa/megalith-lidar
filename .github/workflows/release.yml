@@ -293,9 +293,16 @@ jobs:
       KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.RELEASE_KEY_ALIAS }}
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD }}
     steps:
+      - name: Checkout exact validated source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build-release-candidate.outputs.source_sha }}
+          fetch-depth: 0
+
       - name: Verify signing prerequisites
         run: |
           set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_SHA" ]] || { echo "Checked out source does not match the validated build"; exit 1; }
           [[ "${EXPECTED_CERT_SHA256}" =~ ^[A-F0-9]{64}$ ]] || { echo "Historical certificate fingerprint is unavailable"; exit 1; }
           for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             [[ -n "${!name:-}" ]] || { echo "Required signing secret is absent: ${name} (or its RELEASE_ fallback)"; exit 1; }
@@ -323,6 +330,7 @@ jobs:
         id: signing
         run: |
           set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/megalith-lidar-release.jks" "$RUNNER_TEMP/megalith-lidar-aligned.apk"' EXIT
           BUILD_TOOLS="${ANDROID_HOME}/build-tools/35.0.0"
           UNSIGNED_APK="release-input/app-release-unsigned.apk"
           SIGNED_APK="release/megalith-lidar-${RELEASE_TAG}.apk"
@@ -390,11 +398,21 @@ jobs:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Verify signing prerequisites and public-release authorization
+      - name: Checkout exact validated source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build-release-candidate.outputs.source_sha }}
+          fetch-depth: 0
+
+      - name: Verify source, signing prerequisites and public-release authorization
         env:
           CONFIRM_PUBLICATION: ${{ inputs.confirm_publication }}
         run: |
           set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_SHA" ]] || { echo "Checked out source does not match the validated build"; exit 1; }
+          REMOTE_BRANCH_SHA="$(git ls-remote origin "refs/heads/${SOURCE_REF}" | cut -f1)"
+          [[ "$REMOTE_BRANCH_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Could not verify the remote source branch"; exit 1; }
+          [[ "$REMOTE_BRANCH_SHA" == "$SOURCE_SHA" ]] || { echo "Source branch moved before publication"; exit 1; }
           [[ "${EXPECTED_CERT_SHA256}" =~ ^[A-F0-9]{64}$ ]] || { echo "Historical certificate fingerprint is unavailable"; exit 1; }
           for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             [[ -n "${!name:-}" ]] || { echo "Required signing secret is absent: ${name} (or its RELEASE_ fallback)"; exit 1; }
@@ -427,6 +445,7 @@ jobs:
         id: signing
         run: |
           set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/megalith-lidar-release.jks" "$RUNNER_TEMP/megalith-lidar-aligned.apk"' EXIT
           BUILD_TOOLS="${ANDROID_HOME}/build-tools/35.0.0"
           UNSIGNED_APK="release-input/app-release-unsigned.apk"
           SIGNED_APK="release/megalith-lidar-${RELEASE_TAG}.apk"
